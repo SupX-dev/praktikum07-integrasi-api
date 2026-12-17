@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f3a">
+  <title>Katalog Perpustakaan Kampus | WSE 07</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">BK</div>
+      <div class="hero-copy">
+        <p class="eyebrow">WEB SERVICE ENGINEERING · PRAKTIKUM 07</p>
+        <h1>Katalog Perpustakaan Kampus</h1>
+        <p class="hero-subtitle">Satu layanan buku, dua pendekatan API: REST dan GraphQL.</p>
+      </div>
+      <div class="hero-chip"><span class="pulse"></span> HTTPS LOCAL</div>
+    </header>
+
+    <section class="content-grid">
+      <aside class="sidebar">
+        <section class="panel auth-panel">
+          <div class="section-heading"><span class="step">01</span><div><p class="eyebrow">AKSES PENGGUNA</p><h2>Masuk ke katalog</h2></div></div>
+          <label for="username">Akun latihan</label>
+          <select id="username"><option value="pembaca">pembaca · reader</option><option value="admin">admin · administrator</option></select>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="off" placeholder="Masukkan password dari .env">
+          <div class="button-row"><button class="btn btn-primary" id="login">Login <span aria-hidden="true">↗</span></button><button class="btn btn-quiet" id="logout" disabled>Logout</button></div>
+          <div class="account-state" id="account" aria-live="polite"><span class="state-dot"></span> Belum login</div>
+          <div class="role-note"><strong>Reader</strong> dapat membaca katalog. <strong>Admin</strong> dapat membaca dan menambah buku.</div>
+        </section>
+
+        <section class="panel api-panel">
+          <div class="section-heading"><span class="step">02</span><div><p class="eyebrow">PILIH INTERFACE</p><h2>Metode komunikasi</h2></div></div>
+          <label for="mode">Jenis API</label>
+          <select id="mode"><option value="rest">REST API</option><option value="graphql">GraphQL</option></select>
+          <div class="api-explainer" id="apiExplainer">GET /api/buku?q=...</div>
+          <p class="muted">Kedua interface memakai service data buku yang sama.</p>
+        </section>
+      </aside>
+
+      <div class="main-column">
+        <section class="panel catalog-panel">
+          <div class="catalog-top">
+            <div class="section-heading"><span class="step">03</span><div><p class="eyebrow">DATA PERPUSTAKAAN</p><h2>Jelajahi koleksi</h2></div></div>
+            <span class="data-tag">LIVE DATA</span>
+          </div>
+          <div class="search-row"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" maxlength="80" placeholder="Cari berdasarkan judul buku..." aria-label="Cari judul buku"></div><button class="btn btn-primary" id="load" disabled>Muat katalog</button></div>
+          <div class="status-line" id="status" role="status">Login untuk memulai dan membaca katalog.</div>
+          <ul class="book-list" id="books" aria-live="polite"></ul>
+          <div class="empty-state" id="emptyState"><div class="empty-icon">▤</div><strong>Belum ada data ditampilkan</strong><span>Login, lalu pilih REST atau GraphQL untuk memuat katalog.</span></div>
+        </section>
+
+        <section class="panel admin-panel" id="adminPanel" hidden>
+          <div class="section-heading"><span class="step">04</span><div><p class="eyebrow">KHUSUS ADMIN</p><h2>Tambah koleksi buku</h2></div></div>
+          <div class="add-grid"><div><label for="judul">Judul buku</label><input id="judul" maxlength="120" placeholder="Contoh: Rekayasa Perangkat Lunak"></div><label class="checkbox-label" for="tersedia"><input type="checkbox" id="tersedia" checked><span>Tersedia</span></label><button class="btn btn-accent" id="add">+ Tambah buku</button></div>
+          <p class="muted small">Validasi dilakukan kembali oleh backend. Menyembunyikan form bukan pengganti otorisasi server.</p>
+        </section>
+      </div>
+    </section>
+
+    <footer><span>WSE 07 · Katalog Perpustakaan</span><span>Token hanya disimpan sementara di memori tab browser.</span></footer>
+  </main>
+</body>
+</html>

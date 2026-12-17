@@ -1,0 +1,22 @@
+{
+  "name": "praktikum07-integrasi-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Praktikum 07 Web Service Engineering - REST, GraphQL, frontend, HTTPS",
+  "main": "server.cjs",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node --env-file=.env server.cjs",
+    "docs": "node scripts/generate-openapi.cjs",
+    "testapi": "node --env-file=.env tests/test-api.cjs",
+    "testunit": "node tests/test-unit.cjs",
+    "check": "node --check src/errors.cjs && node --check src/books.cjs && node --check src/auth.cjs && node --check src/graphql.cjs && node --check app.cjs && node --check server.cjs && node --check public/app.js && node --check scripts/generate-openapi.cjs && node --check tests/test-api.cjs && node --check tests/test-unit.cjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "graphql": "16.11.0"
+  }
+}

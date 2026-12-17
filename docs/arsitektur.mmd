@@ -1,0 +1,9 @@
+flowchart LR
+  B[Browser / Frontend<br/>HTML CSS JavaScript] -->|HTTPS :3543| E[Express Backend]
+  E --> A[Middleware Auth<br/>Bearer + Role]
+  A --> R[REST Router<br/>/api/buku]
+  A --> G[GraphQL Handler<br/>/graphql]
+  R --> S[Books Service / Repository]
+  G --> S
+  S --> D[(Array in-memory)]
+  E --> O[OpenAPI JSON + GraphQL SDL]
